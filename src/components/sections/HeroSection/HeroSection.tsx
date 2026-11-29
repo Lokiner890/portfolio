@@ -9,7 +9,7 @@ export const HeroSection = () => {
   const rows = [skills.slice(0, 4), skills.slice(4, 9), skills.slice(9, 13)];
 
   return (
-    <section className="flex flex-col items-center justify-center w-full pt-16 max-w-360">
+    <section className="flex flex-col items-center justify-center w-full py-16 max-w-360">
       <Text as="h1" size="xxxl" weight="semibold">
         About Me
       </Text>
