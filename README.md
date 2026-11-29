@@ -1,44 +1,13 @@
 # PROJECT_NAME
-TODO add project name
-
-## Starting a new project from this template
-Create the repository with **Use this template** on GitHub, go through the list, then delete this section.
-
-**Project files**
-- [ ] `package.json` — set `name` (the repository name), keep `version` in sync with `CHANGELOG.md`
-- [ ] `src/app/layout.tsx` — replace `PROJECT_NAME` (default title and title template) and `PROJECT_DESCRIPTION` (meta description) in `metadata`
-- [ ] `src/app/favicon.ico` and `src/app/opengraph-image.tsx` (link preview image) — replace with the project icon and design, see [SEO](#seo)
-- [ ] `src/constants/routes.ts` — list the public pages in `PUBLIC_ROUTES` (sitemap.xml)
-- [ ] `README.md` — replace `PROJECT_NAME` and every `TODO` (description, related resources, deploy steps)
-- [ ] `CHANGELOG.md` — replace the `v0.0.1` placeholder line with the first task
-- [ ] `.env.example` and `src/types/env.ts` — add the project's `NEXT_PUBLIC_*` variables (declare each one in both)
-
-**Demo code**
-- [ ] Replace the demo pages (`src/app`: home, `auth/login`, `private`) and `AuthLayout` with the real ones, keep `ROUTES`, `PRIVATE_ROUTES` and `PUBLIC_ROUTES` in `src/constants/routes.ts` in sync with them
-- [ ] Replace the demo `logIn` in `src/lib/auth.ts` with the real login request, and make `verifySession` in `src/lib/session.ts` validate the token with the backend
-- [ ] Check the cookie name in `STORAGE_KEYS.accessToken` (`src/constants/storage.ts`) matches the backend / auth flow
-
-**GitHub**
-- [ ] Create the `dev`, `staging` and `production` branches, make `dev` the default branch
-- [ ] Add the secrets `SONAR_URL` and `SONAR_TOKEN` (the SonarQube project key is the repository name)
-- [ ] Enable **Dependabot security updates** in the repository settings, see [Dependency updates](#dependency-updates)
-
-**Deploy**
-- [ ] Upload the env file of each environment to S3, see [Environment variables in deploy](#environment-variables-in-deploy); set `NEXT_PUBLIC_APP_URL` in each, and `NEXT_PUBLIC_APP_ENV=production` in production (only production is indexed by search engines)
-- [ ] Add the staging / production release workflows and describe them in [Staging deploy](#staging-deploy) / [Production deploy](#production-deploy)
-- [ ] Add the origins of third-party services (analytics, payments, widgets) to `CSP_SOURCES` in `src/lib/securityHeaders.ts`, see [Security headers](#security-headers)
-- [ ] Configure `/api/*` in the hosting (CloudFront: no caching, all methods, cookies, query strings, Host header), see [Requests from Client Components](#requests-from-client-components)
-- [ ] Serve HTML with `Cache-Control: no-cache` in the hosting (CloudFront, etc.), `/_next/static/*` can be cached for a year, see [Caching and deploys](#caching-and-deploys)
-- [ ] Set `NEXT_PUBLIC_SENTRY_DSN` and `NEXT_PUBLIC_APP_ENV` per environment to enable Sentry, see [Sentry](#sentry)
-- [ ] After the first staging deploy, check an open tab: open the app, deploy again, click a link in the old tab, it should do a full page load into the new build
+My Portfolio
 
 ## Project description
-TODO add project description
+Pet project to show little bit of information about me and project i am was working on.
 
 ## Tech stack
 - [Next.js 16](https://nextjs.org/docs) (App Router, Turbopack, `output: 'standalone'`) + [React 19](https://react.dev/) + [TypeScript 6](https://www.typescriptlang.org/)
 - [React Compiler](https://react.dev/learn/react-compiler) — automatic memoization, no manual `useMemo` / `useCallback` / `memo` needed
-- SCSS modules ([Sass](https://sass-lang.com/))
+- Tailwind
 - [Vitest 5](https://vitest.dev/) + [Testing Library](https://testing-library.com/docs/react-testing-library/intro/) — tests
 - [ESLint 10](https://eslint.org/) with [`@coaxsoft/eslint-config-fe-react`](https://github.com/coaxsoft/eslint-config-fe-react) — linting and formatting
 - [Sentry](https://docs.sentry.io/platforms/javascript/guides/nextjs/) — error tracking
@@ -303,8 +272,3 @@ GitHub workflows in `.github/workflows` run lint, type check, tests, build and t
 
 Each pull request runs CI like any other, merge it when it's green. Node.js itself (`.nvmrc`, `engines`, `Dockerfile` `node:24-alpine`) is updated by hand, all three together. Security updates come as separate pull requests once **Dependabot security updates** are enabled in the repository settings.
 
-### Staging deploy
-TODO describe how to deploy to staging
-
-### Production deploy
-TODO describe how to deploy to production
