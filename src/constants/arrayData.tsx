@@ -1,4 +1,10 @@
-import { RoomPlannerPreview } from '@/components/sections/ProjectSection/components';
+import {
+  CoursinityPreview,
+  KrytterTable,
+  MobileAppsPreview,
+  RealEstateChart,
+  RoomPlannerPreview,
+} from '@/components/sections/ProjectSection/components';
 import { ProjectsSectionProps } from '@/components/sections/ProjectSection/components/ProjectsSection';
 
 export const PROJECTS_INFO: Array<ProjectsSectionProps> = [
@@ -22,7 +28,7 @@ export const PROJECTS_INFO: Array<ProjectsSectionProps> = [
     link: 'https://constructor.yasen.ua/en/scene',
   },
   {
-    content: <div />,
+    content: <CoursinityPreview />,
     position: 'right',
     title: 'Coursinity',
     description:
@@ -44,7 +50,7 @@ export const PROJECTS_INFO: Array<ProjectsSectionProps> = [
     link: 'https://coursinity.com/en',
   },
   {
-    content: <div />,
+    content: <RealEstateChart />,
     position: 'left',
     title: 'Offerwell',
     description:
@@ -67,7 +73,7 @@ export const PROJECTS_INFO: Array<ProjectsSectionProps> = [
     link: 'https://www.offerwell.com/',
   },
   {
-    content: <div />,
+    content: <KrytterTable />,
     position: 'right',
     title: 'Krytter',
     description:
@@ -78,7 +84,7 @@ export const PROJECTS_INFO: Array<ProjectsSectionProps> = [
     link: 'https://app.krytter.com/auth/sign-in',
   },
   {
-    content: <div />,
+    content: <MobileAppsPreview />,
     position: 'left',
     title: 'React Native Applications',
     description:
