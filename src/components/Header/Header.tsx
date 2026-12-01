@@ -1,14 +1,20 @@
 import { Link } from '../ui';
 
+const navigation = [
+  { label: 'About Me', href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'My Socials', href: '#socials' },
+  { label: 'Contact Me', href: '#contact' },
+];
+
 export const Header = () => {
   return (
-    <header className=" w-full py-6 px-8 flex items-center justify-around">
-      <Link className="text-xl font-semibold">About Me</Link>
-      <Link className="text-xl font-semibold">Projects</Link>
-      <Link className="text-xl font-semibold">Skills</Link>
-      <Link href="#contact" className="text-xl font-semibold">
-        Contact Me
-      </Link>
+    <header className="flex w-full items-center justify-around px-8 py-6">
+      {navigation.map(({ label, href }) => (
+        <Link key={href} href={href} className="text-xl font-semibold">
+          {label}
+        </Link>
+      ))}
     </header>
   );
 };

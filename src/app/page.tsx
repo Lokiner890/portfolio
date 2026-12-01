@@ -3,6 +3,7 @@ import {
   Header,
   HeroSection,
   ProjectSection,
+  SocialSection,
 } from '@/components';
 
 export default function HomePage() {
@@ -14,6 +15,7 @@ export default function HomePage() {
       <Header />
       <HeroSection />
       <ProjectSection />
+      <SocialSection />
       <ContactSection />
     </main>
   );

@@ -30,7 +30,12 @@ const REQUEST_HEADERS = [
 ];
 
 // content-length and content-encoding are not passed back: fetch has already decompressed the body
-const RESPONSE_HEADERS = ['content-type', 'content-disposition', 'etag', 'last-modified'];
+const RESPONSE_HEADERS = [
+  'content-type',
+  'content-disposition',
+  'etag',
+  'last-modified',
+];
 
 // responses are per user: never cached by the browser or the CDN
 const NO_STORE = { 'Cache-Control': 'private, no-store' };
@@ -49,22 +54,34 @@ const pickHeaders = (source: Headers, names: Array<string>) => {
   return headers;
 };
 
-async function forward(request: NextRequest, { params }: RouteContext<'/api/[...path]'>) {
+async function forward(
+  request: NextRequest,
+  { params }: RouteContext<'/api/[...path]'>,
+) {
   if (!SAFE_METHODS.has(request.method) && !isSameOrigin(request)) {
-    return Response.json({ message: 'Forbidden' }, { status: 403, headers: NO_STORE });
+    return Response.json(
+      { message: 'Forbidden' },
+      { status: 403, headers: NO_STORE },
+    );
   }
 
   const accessToken = await getAccessToken();
 
   if (!accessToken) {
-    return Response.json({ message: 'Unauthorized' }, { status: 401, headers: NO_STORE });
+    return Response.json(
+      { message: 'Unauthorized' },
+      { status: 401, headers: NO_STORE },
+    );
   }
 
   const { path } = await params;
 
   // `..` would step out of the API base path (e.g. /v1)
   if (path.some(segment => segment === '.' || segment === '..')) {
-    return Response.json({ message: 'Invalid path' }, { status: 400, headers: NO_STORE });
+    return Response.json(
+      { message: 'Invalid path' },
+      { status: 400, headers: NO_STORE },
+    );
   }
 
   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
@@ -106,7 +123,8 @@ async function forward(request: NextRequest, { params }: RouteContext<'/api/[...
 
   const responseHeaders = pickHeaders(response.headers, RESPONSE_HEADERS);
 
-  Object.entries(NO_STORE).forEach(([name, value]) => responseHeaders.set(name, value));
+  Object.entries(NO_STORE).forEach(([name, value]) => responseHeaders.set(name, value),
+  );
 
   // status and body as they come from the backend (4xx with validation errors included), streamed
   return new Response(response.body, {
@@ -116,4 +134,11 @@ async function forward(request: NextRequest, { params }: RouteContext<'/api/[...
   });
 }
 
-export { forward as DELETE, forward as GET, forward as HEAD, forward as PATCH, forward as POST, forward as PUT };
+export {
+  forward as DELETE,
+  forward as GET,
+  forward as HEAD,
+  forward as PATCH,
+  forward as POST,
+  forward as PUT,
+};
