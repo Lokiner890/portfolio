@@ -1,7 +1,6 @@
 import type { NextRequest } from 'next/server';
 
 import { isSameOrigin } from '@/lib/request';
-import { getAccessToken } from '@/lib/session';
 
 // Catch-all proxy to the backend for Client Components: `appApiFetch('/users/1')` (src/lib/api.ts)
 // requests /api/users/1, this forwards it to NEXT_PUBLIC_API_URL/users/1 with the access token from
@@ -65,15 +64,6 @@ async function forward(
     );
   }
 
-  const accessToken = await getAccessToken();
-
-  if (!accessToken) {
-    return Response.json(
-      { message: 'Unauthorized' },
-      { status: 401, headers: NO_STORE },
-    );
-  }
-
   const { path } = await params;
 
   // `..` would step out of the API base path (e.g. /v1)
@@ -92,8 +82,6 @@ async function forward(
 
   const url = `${apiUrl.replace(/\/$/, '')}/${path.map(encodeURIComponent).join('/')}${request.nextUrl.search}`;
   const headers = pickHeaders(request.headers, REQUEST_HEADERS);
-
-  headers.set('Authorization', `Bearer ${accessToken}`);
 
   // `duplex` is needed to stream a request body, the DOM types don't have it yet
   const init: RequestInit & { duplex: 'half' } = {
